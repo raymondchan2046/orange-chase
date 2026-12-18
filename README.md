@@ -4,7 +4,7 @@ A fanged orange twice your size wants a bite. You are the stickman. Stay out of 
 
 **Play it:** https://raymondchan2046.github.io/orange-chase/
 
-Orange Chase is a small web game that installs like an app: it has a home-screen icon, opens full screen, and keeps working with no connection.
+Orange Chase is a small web game for one or two players that installs like an app: it has a home-screen icon, opens full screen, and keeps working with no connection.
 
 ## How to play
 
@@ -17,6 +17,20 @@ Orange Chase is a small web game that installs like an app: it has a home-screen
 - Stars score points. Bolts speed you up, ice freezes the orange, and a bubble blocks one bite.
 - Close calls and dodged lunges pay a bonus. Tricking a lunging orange into a tree or the fence stuns it and pays the most.
 - Harder parks multiply every point. Your best score for each park is saved on the device.
+
+## Two players
+
+Pick **Team Up** or **You vs Me** on the menu, then a park. Both are for two people on the same computer, tablet or phone.
+
+| | Player 1 | Player 2 |
+|---|---|---|
+| Keyboard | WASD to move, Space to dash | Arrow keys to move, Enter to dash |
+| Touch | Drag on the left half of the screen, Dash button bottom left | Drag on the right half, Dash button bottom right |
+
+On a phone, turn it sideways so each person holds one end. The camera zooms out to keep both players on screen.
+
+- **Team Up:** two stickmen against the orange, which chases whoever is closest. If it bites one of you, that player turns into a ghost until the other runs over and tags them back in. You win together if either of you is still running at 60 seconds. Each player scores their own stars, close calls and rescues, and the team score is saved per park.
+- **You vs Me:** one player is the stickman and the other steers the orange. The orange's dash button is a lunge: a short wind-up, then a leap in the direction it is moving. The stickman wins by lasting 60 seconds, the orange by biting first. The results screen keeps a running tally and has a **Swap sides** button. Sunny Meadow is the easiest park for the stickman; Midnight Park has no second orange in this mode.
 
 ## The four parks
 

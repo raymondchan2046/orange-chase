@@ -24,8 +24,8 @@
     <div class="brand" id="brand"><i></i>Orange Chase</div>
     <div class="hud" id="hud" hidden>
       <div class="chip" id="chipTime"><span>Time left</span><b id="hudTime">60.0</b></div>
-      <div class="chip"><span>Score</span><b id="hudScore">0</b></div>
-      <div class="chip"><span>Best</span><b id="hudBest">0</b></div>
+      <div class="chip"><span id="hudScoreLbl">Score</span><b id="hudScore">0</b></div>
+      <div class="chip"><span id="hudBestLbl">Best</span><b id="hudBest">0</b></div>
     </div>
     <div class="acts">
       <button class="ghost" id="btnPause" hidden>Pause</button>
@@ -37,6 +37,7 @@
     <canvas id="game" aria-label="The park. A fanged orange chases a stickman."></canvas>
     <div class="timebar" id="timebar" hidden><i id="timeFill"></i></div>
     <button class="dash" id="btnDash" hidden>Dash</button>
+    <button class="dash left" id="btnDash2" hidden>Dash</button>
 
     <section class="overlay" id="menu">
       <div class="panel">
@@ -47,6 +48,13 @@
           <li><b>Dash</b>Space bar or the Dash button. It recharges in a couple of seconds.</li>
           <li><b>Grab</b>Stars score points. Bolts speed you up, ice freezes the orange, bubbles block one bite.</li>
         </ul>
+        <p class="eyebrow">Players</p>
+        <div class="modes" id="modes">
+          <button class="mode" data-game="solo" aria-pressed="true"><b>1 Player</b><span>Dodge the orange on your own.</span></button>
+          <button class="mode" data-game="coop" aria-pressed="false"><b>Team Up</b><span>2 players run together. Tag a bitten friend to save them.</span></button>
+          <button class="mode" data-game="versus" aria-pressed="false"><b>You vs Me</b><span>2 players. One runs, the other is the orange.</span></button>
+        </div>
+        <p class="tip mode-tip" id="modeTip" hidden></p>
         <p class="eyebrow">Pick a park</p>
         <div class="levels" id="levels"></div>
         <div class="install" id="installRow" hidden>

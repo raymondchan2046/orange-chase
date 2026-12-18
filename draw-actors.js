@@ -107,8 +107,27 @@
     }
   };
 
+  // a bitten teammate in team play: a little ghost waiting for a tag, with a ring to aim for
+  function ghost(ctx, p, pal, t) {
+    const k = (t * 0.9 + p.side * 0.5) % 1, bob = Math.sin(t * 3 + p.side) * 4;
+    ctx.strokeStyle = pal.scarf; ctx.lineWidth = 3;
+    ctx.globalAlpha = 0.85 * (1 - k); ctx.beginPath(); ctx.ellipse(p.x, p.y, 16 + k * 34, 6 + k * 12, 0, 0, TAU); ctx.stroke();
+    ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.ellipse(p.x, p.y, 18, 7, 0, 0, TAU); ctx.stroke();
+    ctx.save(); ctx.translate(p.x, p.y - 12 + bob); ctx.scale(1.25, 1.25);
+    ctx.globalAlpha = 0.72; ctx.fillStyle = "#f4f7ff"; ctx.strokeStyle = pal.scarf; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(-13, 0); ctx.lineTo(-13, -24); ctx.arc(0, -24, 13, Math.PI, 0); ctx.lineTo(13, 0);
+    for (let i = 0; i < 4; i++) { const x0 = 13 - i * 6.5; ctx.quadraticCurveTo(x0 - 3.25, i % 2 ? -4 : 6, x0 - 6.5, 0); }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.fillStyle = "#1b2620";
+    ctx.beginPath(); ctx.arc(-4.5, -26, 2, 0, TAU); ctx.arc(4.5, -26, 2, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, -18, 2.4, 3.2, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = "#ffd23f"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(0, -43, 9, 3, 0, 0, TAU); ctx.stroke();
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+
   D.stick = function (ctx, p, pal, t) {
     if (p.dead) return;
+    if (p.down) { ghost(ctx, p, pal, t); return; }
     const mv = p.moveAmt, ph = p.run;
     D.shadow(ctx, p.x, p.y, 13, 4.5, 0.26);
     ctx.save(); ctx.translate(p.x, p.y);

@@ -13,7 +13,7 @@ button{touch-action:manipulation}
    everything below it, and menus float over the live park so the chase is always visible. */
 :root{
   --bg:#e6f1d2; --panel:#fffdf2; --fg:#1b2a1d; --muted:#566855; --line:#c5d4ad;
-  --accent:#ff7a00; --accent-ink:#2a1300; --leaf:#2c8a3a; --danger:#d7263d; --gold:#d99a00;
+  --accent:#ff7a00; --accent-ink:#2a1300; --leaf:#2c8a3a; --danger:#d7263d; --gold:#d99a00; --p1:#d42335; --p2:#1a66cc;
   --scrim:rgba(230,241,210,.55); --shadow:0 12px 34px rgba(20,45,12,.22);
   --display:"Titan One","Arial Rounded MT Bold","Trebuchet MS",sans-serif;
   --body:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;
@@ -21,13 +21,13 @@ button{touch-action:manipulation}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0f1a12; --panel:#18261b; --fg:#eef4e2; --muted:#a3b59c; --line:#2f4332;
-    --accent:#ff8f1f; --accent-ink:#241000; --leaf:#59c267; --danger:#ff5d73; --gold:#ffc83d;
+    --accent:#ff8f1f; --accent-ink:#241000; --leaf:#59c267; --danger:#ff5d73; --gold:#ffc83d; --p1:#ff6b78; --p2:#5aa2ff;
     --scrim:rgba(10,18,12,.6); --shadow:0 12px 34px rgba(0,0,0,.5); color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0f1a12; --panel:#18261b; --fg:#eef4e2; --muted:#a3b59c; --line:#2f4332;
-  --accent:#ff8f1f; --accent-ink:#241000; --leaf:#59c267; --danger:#ff5d73; --gold:#ffc83d;
+  --accent:#ff8f1f; --accent-ink:#241000; --leaf:#59c267; --danger:#ff5d73; --gold:#ffc83d; --p1:#ff6b78; --p2:#5aa2ff;
   --scrim:rgba(10,18,12,.6); --shadow:0 12px 34px rgba(0,0,0,.5); color-scheme:dark;
 }
 html,body{height:100%}
@@ -96,12 +96,39 @@ h2.win{color:var(--leaf)} h2.lose{color:var(--danger)}
 @media (max-width:640px){
   .brand{font-size:1.05rem}.brand.playing{display:none}
   .how,.levels{grid-template-columns:1fr}
+  .mode{padding:8px 9px}.mode span{display:none}.mode b{font-size:.95rem}
   .panel{padding:16px;gap:10px}.how li{padding:6px 10px;font-size:.8rem}.tag{font-size:.95rem}
   .bar{gap:6px}.hud{gap:4px}.acts{gap:4px}
   .chip{min-width:46px;padding:3px 7px}.chip span{font-size:.56rem;letter-spacing:.06em}.chip b{font-size:.98rem}
   .ghost{padding:7px 9px;font-size:.78rem}
 }
+/* short screens, such as a phone held sideways */
+@media (max-height:520px){
+  .panel{padding:14px 18px;gap:10px}
+  h1{font-size:2.1rem}
+  .tag{font-size:.92rem}
+  .how li{padding:6px 10px;font-size:.78rem}
+  .lvl{grid-template-columns:52px 1fr;padding:8px}
+  .lvl canvas{width:52px;height:52px}
+  .dash{width:72px;height:72px;font-size:.95rem}
+}
 @media (prefers-reduced-motion:reduce){.lvl{transition:none}}
+
+/* players picker */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mode{display:flex;flex-direction:column;gap:3px;text-align:left;padding:9px 12px;border-radius:14px;border:2.5px solid var(--line);background:var(--panel);min-width:0;transition:border-color .12s}
+.mode b{font-family:var(--display);font-weight:400;font-size:1.05rem;line-height:1.1}
+.mode span{font-size:.78rem;color:var(--muted);line-height:1.3}
+.mode:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.mode[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
+.mode-tip{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--fg) 6%,transparent);color:var(--fg)}
+.mode-tip b{font-weight:800}
+kbd{display:inline-block;min-width:1.4em;padding:0 5px;margin:0 1px;border-radius:5px;border:1.5px solid var(--line);border-bottom-width:3px;background:var(--panel);font:inherit;font-size:.82em;text-align:center;line-height:1.5}
+.p1c{color:var(--p1);font-weight:800}.p2c{color:var(--p2);font-weight:800}
+.dash.left{right:auto;left:16px}
+.dash.p1{border-color:#ff4757;box-shadow:0 5px 0 #a3202c}
+.dash.p2{border-color:#2f8cff;box-shadow:0 5px 0 #1b4f99}
+.rows .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
 
 /* install row (only shown when the browser can install the app) */
 .install{display:flex;flex-wrap:wrap;gap:10px;align-items:center}

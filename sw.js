@@ -1,12 +1,12 @@
 // Offline support: the whole game is cached on first visit, then served from the cache
 // and refreshed in the background, so a new version shows up on the next launch.
-const CACHE = "orange-chase-v1";
+const CACHE = "orange-chase-v2";
 const SHELL = ["./", "index.html", "style.css", "manifest.webmanifest", "audio.js", "scenes.js", "draw-world.js", "draw-actors.js",
   "game.js", "render.js", "ui.js", "app.js", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png",
   "fonts/titan-one-latin.woff2", "fonts/nunito-latin.woff2"];
 
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener("activate", function (e) {
